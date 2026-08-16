@@ -96,4 +96,4 @@ window.INV = {
   ],
 };
 
-INV.items = INV.items.filter(function (x) { return x.ev.indexOf("暂不记入") === -1; });
+window.INV.items = window.INV.items.filter(function (x) { return x.ev.indexOf("暂不记入") === -1; });
