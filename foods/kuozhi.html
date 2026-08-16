@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>单品详情 · 潮汕单品热度</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-dish="kuozhi">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <div id="food-head"></div>
+    <div class="grid-5" id="food-scores"></div>
+    <section class="section">
+      <h2>平台信号</h2>
+      <div id="food-signals"></div>
+    </section>
+    <section class="section">
+      <h2>数据来源</h2>
+      <p class="hint">只列出窗口期内用于计分或对照的公开页。</p>
+      <div id="food-sources"></div>
+    </section>
+    <section class="section">
+      <h2>历史背景</h2>
+      <div id="food-hist"></div>
+    </section>
+    <p><a href="../index.html">回综合榜</a></p>
+    <footer>热度指数 · 非官方 API</footer>
+  </div>
+  <script src="../assets/data.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    CSApp.renderNav("");
+    CSApp.renderFood(document.body.getAttribute("data-dish"));
+  </script>
+</body>
+</html>

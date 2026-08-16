@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>大众点评榜 · 潮汕单品热度</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root="..">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <p class="kicker">大众点评 · 2025–2026 必吃榜</p>
+    <h1>大众点评排行榜</h1>
+    <p class="lede">按店铺验证排单品：上榜店数、推荐菜人数、是否连续在窗口期内出现。这是四平台里最硬的一层。</p>
+    <section class="section">
+      <h2>单品榜</h2>
+      <div id="rank"></div>
+    </section>
+    <section class="section">
+      <h2>条形</h2>
+      <div class="chart" id="bars"></div>
+    </section>
+    <section class="section">
+      <h2>窗口期内店铺证据</h2>
+      <p class="hint">来源：点评必吃榜汕头页 cityid=207，以及 2025 榜转载。</p>
+      <div id="dp-shops"></div>
+    </section>
+    <section class="section">
+      <h2>城市结构</h2>
+      <table>
+        <tr><th>汕头</th><td>2025 年 31 家上榜，居广东前列。2026 新上榜含吴记富苑、雄记牛肉、松英蚝仔粥、福合埕长平店。</td></tr>
+        <tr><th>揭阳</th><td>2025 首次发榜。肠粉、牛肉店、砂锅粥开始有全国向店铺标签。</td></tr>
+        <tr><th>潮州</th><td>高德 2025 状元榜前排多为官塘牛肉火锅；另有粿条、砂锅粥、生腌店。</td></tr>
+        <tr><th>汕尾</th><td>高德 2025 出现菜粿、薄饼、牛腩，结构与汕潮不同。</td></tr>
+      </table>
+    </section>
+    <footer><a href="../index.html">回综合PK</a></footer>
+  </div>
+  <script src="../assets/data.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    CSApp.renderNav("platforms/dianping.html");
+    CSApp.renderRankTable("dianping", "rank");
+    CSApp.renderBars("dianping", "bars");
+    CSApp.renderDianpingShops();
+  </script>
+</body>
+</html>

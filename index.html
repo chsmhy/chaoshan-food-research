@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>考察看板 · 潮汕单品线上热度</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-root=".">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <p class="kicker">业务考察团 · 先看线上传播，再决定线下走哪几家</p>
+    <h1>潮汕单品线上热度看板</h1>
+    <p class="lede">综合热度不按平台拆榜，按抖音 3、小红书 3、微博 2、点评 2。抖音/小红书内部：赞 0.1、转 0.4、藏 0.2、评 0.2。缺字段记 0。点柱或表里的名字进详情，四平台最高热作品可跳转；没有就写无。</p>
+    <div class="meta-row">
+      <span>采集 2026-08-16</span>
+      <span>OpenCLI · 抖音 / 小红书 / 微博 / 点评</span>
+      <span>区域：潮汕 / 汕头 / 潮州 / 潮阳 / 潮南 / 汕尾 / 揭阳 / 峡山</span>
+    </div>
+
+    <div class="grid-4" id="kpis"></div>
+    <div class="note">线上只有时效，没有店里的味道。红色柱 = 建议本周线下；深橙 = 先盯线上；浅色 = 备选。微博牛肉火锅有帖但互动没取到，综合被拉低，点评验证仍最强。</div>
+
+    <section class="section">
+      <h2>从清单到线下的漏斗</h2>
+      <p class="hint">考察路径：全表 → 有作品 → 热度够 → 点评有店。点击表头筛选看每一层。</p>
+      <div class="funnel" id="funnel"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="section">
+        <h2>综合热度（点柱进详情）</h2>
+        <p class="hint">前 12。高度是 0–100 的综合分。</p>
+        <div class="chart chart-box"><canvas id="chart-bar"></canvas></div>
+      </section>
+      <section class="section">
+        <h2>「线上盯」单品的类目</h2>
+        <p class="hint">热度 ≥ 40 的饼图。看考察团时间该往哪一类挤。</p>
+        <div class="chart chart-box sm"><canvas id="chart-pie"></canvas></div>
+        <h2 style="margin-top:22px">综合权重</h2>
+        <div class="chart chart-box sm"><canvas id="chart-weight"></canvas></div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>全表 · 可筛</h2>
+      <p class="hint">表单筛：建议线下 / 线上盯 / 证据不足 / 按类。综合列才是决策分，四平台列是归一后的分项。</p>
+      <div class="chips" id="filters"></div>
+      <div id="heat-table"></div>
+    </section>
+
+    <footer>
+      原始检索在 <code>raw/metrics/</code>。计分规则见 <a href="method.html">方法</a>。电影/争论类见 <a href="hotspots.html">意外热点</a>。
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/heat.js"></script>
+  <script src="assets/board.js"></script>
+  <script>Board.renderBoard();</script>
+</body>
+</html>

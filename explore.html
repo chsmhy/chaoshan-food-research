@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自主采集 · 潮汕单品热度</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-root=".">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <p class="kicker">名单外 · 仍与主题相关</p>
+    <h1>自主采集</h1>
+    <p class="lede">检索时碰到、但不在核心 16 单品里的内容。不并入综合榜，避免把猪脚饭算进猪脚圈，或把电影尖峰洗成名单分。</p>
+    <div id="explore-list"></div>
+    <footer>这些条目可以在下一轮扩榜时单列。</footer>
+  </div>
+  <script src="assets/heat.js"></script>
+  <script src="assets/board.js"></script>
+  <script>
+    Board.renderNav("");
+    CSApp.renderExplore();
+  </script>
+</body>
+</html>

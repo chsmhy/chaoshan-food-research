@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>单品详情</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-root=".">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <div id="dish"></div>
+    <p class="hint" style="margin-top:24px"><a href="index.html">← 回看板</a></p>
+    <footer>链接指向 OpenCLI 抓到的该平台最高热作品或店铺。接口没返回的互动项不编造。</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/heat.js"></script>
+  <script src="assets/board.js"></script>
+  <script>
+    Board.renderNav("");
+    Board.renderDish();
+  </script>
+</body>
+</html>

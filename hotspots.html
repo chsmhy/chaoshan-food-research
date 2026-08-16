@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>意外热点 · 单品 × 事件</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-root=".">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <p class="kicker">2023 — 2026 · 单品绑在具体社会事件上</p>
+    <h1>意外热点</h1>
+    <p class="lede">不是日常好评，是「某个片子 / 某场争论 / 某次榜单」把一个单品突然抬起来。时间窗比热度榜宽，收到 2023。采集格式固定：单品 + 事件 + 可点开的来源。</p>
+
+    <section class="section">
+      <h2>事件条数（按年）</h2>
+      <p class="hint">线图只数本表收录的事件，不是全网话题量。</p>
+      <div class="chart chart-box sm"><canvas id="chart-line"></canvas></div>
+    </section>
+
+    <section class="section">
+      <h2>对照表</h2>
+      <p class="hint">两条例子对应你点的名：电影带火无米粿；微博争论糖葱薄饼加香菜。</p>
+      <div id="hotspots"></div>
+    </section>
+
+    <div class="note">2026 电影档把无米粿从「本地早餐」抬成全国检索词。糖葱薄饼的热来自吃法争论，点评店评并不爆。线下考察时这两类要分开看：前者是打卡潮，后者是话题潮。</div>
+
+    <footer>热度榜时间窗仍是 2025–2026。本页事件可追溯到 2023。</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/heat.js"></script>
+  <script src="assets/board.js"></script>
+  <script>
+    Board.renderNav("hotspots.html");
+    Board.renderHotspots();
+  </script>
+</body>
+</html>

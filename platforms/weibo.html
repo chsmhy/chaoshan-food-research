@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>微博榜 · 潮汕单品热度</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root="..">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+    <p class="kicker">微博 · 2025–2026</p>
+    <h1>微博排行榜</h1>
+    <p class="lede">话题和视频号。搜索跳转访客系统，本榜用已索引的微博详情与话题页。</p>
+    <section class="section">
+      <h2>榜</h2>
+      <div id="rank"></div>
+    </section>
+    <section class="section">
+      <h2>条形</h2>
+      <div class="chart" id="bars"></div>
+    </section>
+    <section class="section">
+      <h2>窗口期内可见条目</h2>
+      <table>
+        <tr><th>2026-08</th><td><a href="https://weibo.com/3578912684/RcnWH9HkX" target="_blank" rel="noopener">汕头薄壳宴（陈哈哈视频号）</a></td></tr>
+        <tr><th>2026-08</th><td><a href="https://weibo.com/2/detail/5329519872311543" target="_blank" rel="noopener">汕头潮汕薄壳宴</a></td></tr>
+        <tr><th>2026</th><td><a href="https://weibo.com/2396141933/RczEq7ta0" target="_blank" rel="noopener">#广东潮汕糖葱薄饼加香菜是黑暗还是真香#</a>（自主采集）</td></tr>
+        <tr><th>2026</th><td><a href="https://weibo.com/2/detail/5330330597988744" target="_blank" rel="noopener">海石花 / 薯粉丸糖水</a></td></tr>
+        <tr><th>2026</th><td><a href="https://weibo.com/a/hot/03779d52aabd404d_0.html" target="_blank" rel="noopener">#给阿嬷的情书让潮汕文化出圈#</a></td></tr>
+      </table>
+    </section>
+    <footer><a href="../index.html">回综合PK</a></footer>
+  </div>
+  <script src="../assets/data.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    CSApp.renderNav("platforms/weibo.html");
+    CSApp.renderRankTable("weibo", "rank");
+    CSApp.renderBars("weibo", "bars");
+  </script>
+</body>
+</html>
