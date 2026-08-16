@@ -32,7 +32,6 @@
     if (!el) return;
     var items = [
       ["index.html", "看板"],
-      ["inventory.html", "清单"],
       ["hotspots.html", "热点"],
       ["method.html", "算法"],
     ];
