@@ -31,13 +31,13 @@
     var el = document.getElementById("nav");
     if (!el) return;
     var items = [
-      ["index.html", "考察看板"],
-      ["inventory.html", "单品清单"],
-      ["hotspots.html", "意外热点"],
-      ["method.html", "方法"],
+      ["index.html", "看板"],
+      ["inventory.html", "清单"],
+      ["hotspots.html", "热点"],
+      ["method.html", "算法"],
     ];
     el.innerHTML =
-      '<a class="brand" href="' + href("index.html") + '">潮汕单品热度</a>' +
+      '<a class="brand" href="' + href("index.html") + '">潮汕热度</a>' +
       items
         .map(function (it) {
           var cur = it[0] === current ? ' aria-current="page"' : "";
@@ -52,10 +52,10 @@
     var watch = HEAT.dishes.filter(function (d) { return d.watch; }).length;
     var go = HEAT.dishes.filter(function (d) { return d.go; }).length;
     return [
-      { label: "已计分单品", n: all, hint: "OpenCLI 抽到并写入热度表" },
-      { label: "有线上证据", n: hit, hint: "至少一平台有可点开的作品/店铺" },
-      { label: "建议线上盯", n: watch, hint: "综合热度 ≥ 40" },
-      { label: "建议本周线下", n: go, hint: "热度达标且点评有店（评≥400）" },
+      { label: "已计分", n: all, hint: "抽到的" },
+      { label: "有帖", n: hit, hint: "能点开" },
+      { label: "够热", n: watch, hint: "≥ 40" },
+      { label: "下店", n: go, hint: "≥ 40 且店评 ≥ 400" },
     ];
   }
 
@@ -82,18 +82,23 @@
     var steps = funnel();
     var top = HEAT.dishes[0];
     el.innerHTML =
-      '<div class="stat"><b>' + top.heat + "</b><span>综合第一 · " + top.name + "</span></div>" +
-      '<div class="stat"><b>' + steps[2].n + "</b><span>建议线上盯（热度≥40）</span></div>" +
-      '<div class="stat"><b>' + steps[3].n + "</b><span>建议本周线下</span></div>" +
-      '<div class="stat"><b>3:3:2:2</b><span>抖音 / 小红书 / 微博 / 点评</span></div>';
+      '<div class="stat"><b>' + top.heat + "</b><span>第一 · " + top.name + "</span></div>" +
+      '<div class="stat"><b>' + steps[2].n + "</b><span>够热</span></div>" +
+      '<div class="stat"><b>' + steps[3].n + "</b><span>下店</span></div>" +
+      '<div class="stat"><b>3:3:2:2</b><span>抖 / 书 / 博 / 评</span></div>';
   }
 
   var charts = {};
+
+  function isNarrow() {
+    return window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+  }
 
   function barChart(canvasId, labels, values, colors, onClick) {
     var ctx = document.getElementById(canvasId);
     if (!ctx || !window.Chart) return;
     if (charts[canvasId]) charts[canvasId].destroy();
+    var slim = isNarrow();
     charts[canvasId] = new Chart(ctx, {
       type: "bar",
       data: {
@@ -106,8 +111,17 @@
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { max: 100, grid: { color: "#eee6d6" }, ticks: { font: { size: 11 } } },
-          y: { grid: { display: false }, ticks: { font: { size: 12 } } },
+          x: { max: 100, grid: { color: "#eee6d6" }, ticks: { font: { size: slim ? 10 : 11 } } },
+          y: {
+            grid: { display: false },
+            ticks: {
+              font: { size: slim ? 11 : 12 },
+              callback: function (v) {
+                var s = this.getLabelForValue(v);
+                return slim && s.length > 8 ? s.slice(0, 8) + "…" : s;
+              },
+            },
+          },
         },
         onClick: function (e, els) {
           if (!els.length || !onClick) return;
@@ -118,7 +132,7 @@
   }
 
   function renderTopBar() {
-    var list = HEAT.dishes.filter(function (d) { return d.heat > 0; }).slice(0, 12);
+    var list = HEAT.dishes.filter(function (d) { return d.heat > 0; }).slice(0, isNarrow() ? 8 : 12);
     barChart(
       "chart-bar",
       list.map(function (d) { return d.name; }),
@@ -148,7 +162,7 @@
         }],
       },
       options: {
-        plugins: { legend: { position: "right", labels: { font: { size: 12 } } } },
+        plugins: { legend: { position: isNarrow() ? "bottom" : "right", labels: { font: { size: 12 } } } },
       },
     });
   }
@@ -201,9 +215,9 @@
   }
 
   function tag(d) {
-    if (d.go) return '<span class="tag go">线下</span>';
-    if (d.watch) return '<span class="tag watch">盯线上</span>';
-    if (d.heat === 0) return '<span class="tag none">证据不足</span>';
+    if (d.go) return '<span class="tag go">下店</span>';
+    if (d.watch) return '<span class="tag watch">够热</span>';
+    if (d.heat === 0) return '<span class="tag none">无数据</span>';
     return '<span class="tag mid">备选</span>';
   }
 
@@ -221,21 +235,21 @@
         return (
           "<tr><td class='rank'>" + (i + 1) + "</td>" +
           "<td><a href='" + dishHref(d.id) + "'><b>" + d.name + "</b></a> " + tag(d) + "</td>" +
-          "<td>" + d.cat + "</td>" +
-          "<td>" + (d.city || "") + "</td>" +
+          "<td class='hide-sm'>" + d.cat + "</td>" +
+          "<td class='hide-sm'>" + (d.city || "") + "</td>" +
           "<td class='num'>" + cell(d.heat) + "</td>" +
-          "<td class='num'>" + cell(d._dy.score) + "</td>" +
-          "<td class='num'>" + cell(d._xhs.score) + "</td>" +
-          "<td class='num'>" + cell(d._wb.score) + "</td>" +
-          "<td class='num'>" + cell(d._dp.score) + "</td>" +
-          "<td class='num'>" + d.platforms + "</td></tr>"
+          "<td class='num hide-sm'>" + cell(d._dy.score) + "</td>" +
+          "<td class='num hide-sm'>" + cell(d._xhs.score) + "</td>" +
+          "<td class='num hide-sm'>" + cell(d._wb.score) + "</td>" +
+          "<td class='num hide-sm'>" + cell(d._dp.score) + "</td>" +
+          "<td class='num hide-sm'>" + d.platforms + "</td></tr>"
         );
       })
       .join("");
     el.innerHTML =
       "<table><thead><tr>" +
-      "<th>#</th><th>单品</th><th>类</th><th>主城</th>" +
-      "<th class='num'>综合</th><th class='num'>抖音</th><th class='num'>小红书</th><th class='num'>微博</th><th class='num'>点评</th><th class='num'>平台</th>" +
+      "<th>#</th><th>单品</th><th class='hide-sm'>类</th><th class='hide-sm'>主城</th>" +
+      "<th class='num'>综合</th><th class='num hide-sm'>抖音</th><th class='num hide-sm'>小红书</th><th class='num hide-sm'>微博</th><th class='num hide-sm'>点评</th><th class='num hide-sm'>平台</th>" +
       "</tr></thead><tbody>" + rows + "</tbody></table>";
   }
 
@@ -246,9 +260,9 @@
     HEAT.dishes.forEach(function (d) { if (cats.indexOf(d.cat) < 0) cats.push(d.cat); });
     var chips = [
       ["all", "全部"],
-      ["go", "建议线下"],
-      ["watch", "线上盯"],
-      ["zero", "证据不足"],
+      ["go", "下店"],
+      ["watch", "够热"],
+      ["zero", "无数据"],
     ].concat(cats.map(function (c) { return [c, c]; }));
     box.innerHTML = chips
       .map(function (c, i) {
@@ -271,7 +285,7 @@
         '<div class="src none">' +
         "<h3>" + label + "</h3>" +
         "<p class='empty'>无</p>" +
-        "<p class='hint'>本期 OpenCLI 未抓到可点开的具体作品。</p></div>"
+        "<p class='hint'>没抓到。</p></div>"
       );
     }
     var metrics = [];
@@ -283,8 +297,8 @@
     if (m.rating != null) metrics.push("星 " + m.rating);
     if (m.price != null) metrics.push("人均 ¥" + m.price);
     var link = m.url
-      ? '<a class="btn" href="' + m.url + '" target="_blank" rel="noopener">打开该作品 / 店铺</a>'
-      : '<p class="empty">无可用链接</p>';
+      ? '<a class="btn" href="' + m.url + '" target="_blank" rel="noopener">打开</a>'
+      : '<p class="empty">无链接</p>';
     return (
       '<div class="src">' +
       "<h3>" + label + "</h3>" +
@@ -318,7 +332,7 @@
       "<span>点评 " + d._dp.score + "（" + d._dp.used + "）</span>" +
       "</div>" +
       tag(d) +
-      '<p class="lede">下面四格是该单品在各平台检索到的<strong>最高热度作品/店铺</strong>。没有就写无。链接跳到原作品。</p>' +
+      '<p class="lede">各平台最热一条。无=没抓到。</p>' +
       '<div class="grid-2 src-grid">' +
       srcBlock("抖音", "dy", d) +
       srcBlock("小红书", "xhs", d) +

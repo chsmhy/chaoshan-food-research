@@ -3,55 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>方法 · 热度怎么算</title>
+  <title>算法</title>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body data-root=".">
   <div class="wrap">
     <nav class="nav" id="nav"></nav>
-    <p class="kicker">边界 / 字段 / 归一</p>
-    <h1>方法</h1>
-    <p class="lede">给考察团看的是相对热度，不是官方播放量。每条分都能追到一条具体作品或一家店。</p>
+    <p class="kicker">相对分。不是官方播放量。</p>
+    <h1>算法</h1>
+    <p class="lede">每条分都能点到一条作品或一家店。缺的记 0。</p>
 
     <section class="section">
-      <h2>综合权重</h2>
+      <h2>权重</h2>
       <table>
-        <tr><th>抖音</th><td>30%</td><td>赞 0.1 · 转 0.4 · 藏 0.2 · 评 0.2。本期搜索接口只返回赞，转/藏/评按 0。</td></tr>
-        <tr><th>小红书</th><td>30%</td><td>同上。笔记详情能取到赞/藏/评；转发接口无，按 0。</td></tr>
-        <tr><th>微博</th><td>20%</td><td>有啥用啥：赞、转、评。取到的帖用赞 0.1 + 转 0.4 + 评 0.2。</td></tr>
-        <tr><th>大众点评</th><td>20%</td><td>有啥用啥：店评数 × 星级/5。取该单品检索第一相关店。</td></tr>
+        <tr><th>抖音 30%</th><td>赞0.1 转0.4 藏0.2 评0.2。本期只有赞。</td></tr>
+        <tr><th>小红书 30%</th><td>同上。有赞/藏/评。转发无。</td></tr>
+        <tr><th>微博 20%</th><td>赞0.1 转0.4 评0.2。</td></tr>
+        <tr><th>点评 20%</th><td>店评 × 星/5。</td></tr>
       </table>
-      <p class="hint">缺字段记 0，不重归一。平台内先 log1p，再除以该平台最大值，拉到 0–100。综合 = 0.3×抖音 + 0.3×小红书 + 0.2×微博 + 0.2×点评。</p>
+      <p class="hint">平台内 log1p，拉到 0–100。再按 3:3:2:2 加总。</p>
     </section>
 
     <section class="section">
-      <h2>决策阈值</h2>
+      <h2>阈值</h2>
       <table>
-        <tr><th>建议线上盯</th><td>综合 ≥ 40</td></tr>
-        <tr><th>建议本周线下</th><td>综合 ≥ 40 且点评店评 ≥ 400</td></tr>
-        <tr><th>证据不足</th><td>四平台都没有可计分作品</td></tr>
-      </table>
-    </section>
-
-    <section class="section">
-      <h2>时间窗</h2>
-      <table>
-        <tr><th>热度榜</th><td>2025-01-01 至 2026-08-16</td></tr>
-        <tr><th>意外热点</th><td>2023–2026，必须是单品 + 事件</td></tr>
-        <tr><th>待核</th><td>个别抖音视频 ID 偏旧（糖葱薄饼、炒糕粿），详情已标明，不删但不当新内容</td></tr>
+        <tr><th>够热</th><td>≥ 40</td></tr>
+        <tr><th>下店</th><td>≥ 40 且店评 ≥ 400</td></tr>
+        <tr><th>无数据</th><td>四平台都空</td></tr>
       </table>
     </section>
 
     <section class="section">
-      <h2>边界</h2>
+      <h2>时间</h2>
       <table>
-        <tr><td>进表</td><td>可独立成菜的单品 / 菜品类目</td></tr>
-        <tr><td>不进表</td><td>沙茶酱、鱼露、丸浆、吊龙等部位、纯功夫茶</td></tr>
-        <tr><td>详情「无」</td><td>该平台本期没抓到可点开的具体作品，不编链接</td></tr>
+        <tr><th>热度</th><td>2025-01-01 — 2026-08-16</td></tr>
+        <tr><th>事件</th><td>2023–2026</td></tr>
+        <tr><th>待核</th><td>糖葱薄饼、炒糕粿两条抖音 ID 旧</td></tr>
       </table>
     </section>
 
-    <footer>原始 JSON：<code>raw/metrics/</code>。计分脚本：<code>assets/heat.js</code>。</footer>
+    <section class="section">
+      <h2>进 / 不进</h2>
+      <table>
+        <tr><td>进</td><td>能单独成菜</td></tr>
+        <tr><td>不进</td><td>酱、露、丸浆、部位、纯茶</td></tr>
+        <tr><td>无</td><td>没抓到。不编链接。</td></tr>
+      </table>
+    </section>
   </div>
   <script src="assets/heat.js"></script>
   <script src="assets/board.js"></script>

@@ -14,19 +14,25 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", Georgia, serif;
   background: var(--paper);
   color: var(--ink);
   line-height: 1.55;
+  overflow-x: hidden;
+  word-break: break-word;
 }
 
 a { color: var(--red); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px 80px; }
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 max(22px, env(safe-area-inset-right)) 80px max(22px, env(safe-area-inset-left));
+}
 
 .nav {
   display: flex;
@@ -36,6 +42,10 @@ a:hover { text-decoration: underline; }
   padding: 18px 0 14px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 28px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
 }
 .nav .brand {
   font-weight: 700;
@@ -350,9 +360,36 @@ footer {
 }
 .btn:hover { background: var(--red); }
 
+#heat-table, #hotspots, #table, .scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
 @media (max-width: 860px) {
+  .wrap { padding: 0 max(14px, env(safe-area-inset-right)) 56px max(14px, env(safe-area-inset-left)); }
   .grid-4, .grid-5, .grid-3, .pk { grid-template-columns: 1fr 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .pk { font-size: 11px; }
-  .chart-box { height: 320px; }
+  .chart-box { height: 300px; }
+  .chart-box.bar { height: 360px; }
+  .nav { gap: 10px 14px; margin-bottom: 18px; padding: 12px 0 10px; }
+  .nav a { font-size: 13px; }
+  .lede { font-size: 15px; }
+  .section { margin: 26px 0; }
+  .chip { padding: 8px 12px; min-height: 36px; }
+  .funnel-bar { font-size: 13px; padding: 8px 10px; }
+}
+
+@media (max-width: 640px) {
+  .grid-4, .grid-5, .grid-3 { grid-template-columns: 1fr; }
+  h1 { font-size: 26px; }
+  .stat b { font-size: 22px; }
+  .chart { padding: 12px 10px 8px; }
+  .chart-box.sm { height: 220px; }
+  .hide-sm { display: none; }
+  #heat-table table { min-width: 0; }
+  th, td { padding: 8px 7px; font-size: 13px; }
+  .src { padding: 14px; }
+  .btn { padding: 10px 14px; }
 }

@@ -28,13 +28,13 @@
     var el = document.getElementById("nav");
     if (!el) return;
     var items = [
-      ["index.html", "考察看板"],
-      ["inventory.html", "单品清单"],
-      ["hotspots.html", "意外热点"],
-      ["method.html", "方法"],
+      ["index.html", "看板"],
+      ["inventory.html", "清单"],
+      ["hotspots.html", "热点"],
+      ["method.html", "算法"],
     ];
     el.innerHTML =
-      '<a class="brand" href="' + href("index.html") + '">潮汕单品热度</a>' +
+      '<a class="brand" href="' + href("index.html") + '">潮汕热度</a>' +
       items
         .map(function (it) {
           var cur = it[0] === current ? ' aria-current="page"' : "";

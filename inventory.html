@@ -3,26 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>单品清单 · 四平台新抓</title>
+  <title>单品清单</title>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body data-root=".">
   <div class="wrap">
     <nav class="nav" id="nav"></nav>
-    <p class="kicker">OpenCLI 新抓 · 不沿用上一轮给定名单</p>
-    <h1>潮汕小吃 / 美食单品清单</h1>
-    <p class="lede">从抖音、小红书、微博、大众点评检索标题和笔记正文抽出的可独立成菜单品。配料、部位、纯茶不进表。饮品单独标出。</p>
+    <p class="kicker">四平台抽出</p>
+    <h1>单品清单</h1>
+    <p class="lede">能单独成菜才进。配料不进。</p>
     <div class="meta-row">
-      <span>采集 2026-08-16</span>
+      <span>2026-08-16</span>
       <span id="count"></span>
-      <span>区域：潮汕 / 汕头 / 潮州 / 潮阳 / 潮南 / 汕尾 / 揭阳 / 峡山</span>
+      <span>潮汕四市</span>
     </div>
     <div class="grid-4" id="stats"></div>
-    <div class="note">抖音第一次搜索超时，改前台窗口后出结果。小红书/微博/点评一次成功。原始 JSON 在 <code>raw/</code>。</div>
 
     <section class="section">
       <h2>按类</h2>
-      <p class="hint">平台列：D 抖音 · X 小红书 · W 微博 · P 点评</p>
+      <p class="hint">D抖音 X小红书 W微博 P点评</p>
       <div id="table"></div>
     </section>
 
@@ -36,7 +35,7 @@
       <p class="hint" id="exclude"></p>
     </section>
 
-    <footer>这是抓取清单。已计分的名字可点进详情。热度看 <a href="index.html">考察看板</a>。</footer>
+    <footer>有分的可点。<a href="index.html">看板</a></footer>
   </div>
   <script src="assets/heat.js"></script>
   <script src="assets/board.js"></script>
@@ -48,12 +47,12 @@
     items.forEach(function (it) {
       if (cats.indexOf(it.cat) < 0) cats.push(it.cat);
     });
-    document.getElementById("count").textContent = items.length + " 个单品";
+    document.getElementById("count").textContent = items.length + " 个";
     document.getElementById("stats").innerHTML =
-      '<div class="stat"><b>' + items.length + "</b><span>抽出单品</span></div>" +
-      '<div class="stat"><b>' + cats.length + "</b><span>类目</span></div>" +
-      '<div class="stat"><b>4</b><span>OpenCLI 站点</span></div>' +
-      '<div class="stat"><b>' + INV.queries.length + "</b><span>检索词组</span></div>";
+      '<div class="stat"><b>' + items.length + "</b><span>单品</span></div>" +
+      '<div class="stat"><b>' + cats.length + "</b><span>类</span></div>" +
+      '<div class="stat"><b>4</b><span>平台</span></div>" +
+      '<div class="stat"><b>' + INV.queries.length + "</b><span>检索词</span></div>";
     document.getElementById("queries").textContent = INV.queries.join(" · ");
     document.getElementById("exclude").textContent = INV.exclude.join(" · ");
 
@@ -70,7 +69,7 @@
     cats.forEach(function (c) {
       var rows = items.filter(function (it) { return it.cat === c; });
       html += "<h3 style='margin:22px 0 8px'>" + c + " · " + rows.length + "</h3>";
-      html += "<table><thead><tr><th>单品</th><th>平台</th><th>抓取依据</th></tr></thead><tbody>";
+      html += "<table><thead><tr><th>单品</th><th>平台</th><th>依据</th></tr></thead><tbody>";
       rows.forEach(function (it) {
         var hit = HEAT.dishes.filter(function (d) {
           return d.name === it.name || it.name.indexOf(d.name.split(" / ")[0]) === 0;
