@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汕美食海外热度 · TikTok 探索看板（v3 紧凑表）</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2b2620;--mut:#8a8275;--line:#e8e1d5;--accent:#c4502a;--hot:#b3271e;--warm:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{letter-spacing:.14em;font-size:12px;color:var(--accent);text-transform:uppercase;font-weight:600}
+h1{font-size:25px;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;font-size:12px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 12px;color:var(--mut)}
+.legend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:12px;color:var(--mut);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;cursor:pointer}
+.legend b{color:var(--ink)}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:12px;border:1px solid;font-size:12px;cursor:pointer}
+.legend .lg.c1{color:#b3271e;border-color:#eac8c0;background:#fdf1ee}
+.legend .lg.c2{color:#7a6a55;border-color:#ddd2c2;background:#f7f2e9}
+.legend .lg.c3{color:#2d6a4f;border-color:#c8dfd2;background:#eef6f1}
+.legend .lg.c4{color:#8a6d1a;border-color:#e8d9a8;background:#fbf6e3}
+.legend .lg.off{opacity:.45}
+.section{margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.section h2{font-size:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{color:var(--mut);font-weight:600;font-size:12px;white-space:nowrap}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl td.digg{font-weight:700;color:var(--hot)}
+.cellbar{position:relative}
+.cellbar .bar{position:absolute;left:10px;right:10px;bottom:2px;height:3px;border-radius:2px;background:var(--bar,#e0d8cc);opacity:.65}
+.cellbar .bar i{display:block;height:100%;border-radius:2px;background:var(--barfill,#c4502a)}
+.content{max-width:520px}
+.content .desc{color:var(--ink)}
+.content .meta2{color:#8a8275;font-size:11px;margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.content a.ext{color:var(--accent);text-decoration:none;font-weight:600}
+.trans-btn{border:1px solid #ddd2c2;background:#f6f0e6;color:var(--accent);border-radius:5px;font-size:11px;padding:0 6px;cursor:pointer;font-weight:600}
+.title-row .zh{display:none;color:#6b5d47;font-size:12px;margin-top:3px;background:#fbf7ef;padding:4px 6px;border-radius:6px}
+.title-row.show .zh{display:block}
+.title-row.show .desc{opacity:.55}
+.rel{display:inline-block;font-size:11px;padding:1px 8px;border-radius:12px;border:1px solid;white-space:nowrap}
+.rel.c1{color:#b3271e;border-color:#eac8c0;background:#fdf1ee}
+.rel.c2{color:#7a6a55;border-color:#ddd2c2;background:#f7f2e9}
+.rel.c3{color:#2d6a4f;border-color:#c8dfd2;background:#eef6f1}
+.rel.c4{color:#8a6d1a;border-color:#e8d9a8;background:#fbf6e3}
+.group-tag{display:inline-block;font-size:11px;color:var(--mut);background:#f1ece2;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.sig{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sig .t{background:#f3ede2;border-radius:20px;padding:4px 12px;font-size:13px}
+.sig .t b{color:var(--accent)}
+.hint{background:#fff8f0;border:1px solid #f0e0c8;border-radius:10px;padding:12px 16px;font-size:13px;color:#7a5c2e;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Chaoshan Food Overseas Heat · v3</p>
+  <h1>潮汕美食 · 海外热度探索看板</h1>
+  <div class="sub">TikTok 平台 · 紧凑表格版 · 数据 treg/TikHub 实采 · 每格底部细条为可视化，不占行高</div>
+  <div class="meta">
+    <span>🌐 TikTok</span><span>📅 2026-08-28</span><span>端点 tikhub.tiktok.search.videos</span>
+    <span>💰 $0.001/次</span><span>中/英双语检索</span><span id="cnt"></span>
+  </div>
+
+  <div class="legend" id="legend">
+    <span><b>潮汕关联</b>（点标签切换筛选）</span>
+    <span class="lg c1" data-rel="1"><span class="dot" style="background:#b3271e"></span>明确潮汕</span>
+    <span class="lg c2" data-rel="2">海外同款·需排除</span>
+    <span class="lg c3" data-rel="3">泛关联</span>
+    <span class="lg c4" data-rel="4">待核</span>
+  </div>
+
+  <div class="section"><h2>热度榜 <span class="group-tag">按点赞降序</span><span class="group-tag">数字下细条 = 该列归一化</span></h2>
+    <table class="tbl" id="top">
+      <thead><tr>
+        <th>排名</th><th>内容 / 作者 / 翻译</th>
+        <th class="r">赞</th><th class="r">播</th><th class="r">评</th><th class="r">转</th>
+        <th>潮汕关联</th>
+      </tr></thead>
+      <tbody id="topBody"></tbody>
+    </table>
+  </div>
+
+  <div class="section"><h2>② 初筛的潮汕单品热度信号</h2>
+    <p style="font-size:13px;color:var(--mut);margin-bottom:6px">从内容描述中提取的关键词 · 标注代表热度（最高赞）。海外 `oyster omelette` 最高但需核是否潮汕。</p>
+    <div class="sig" id="sigw"></div>
+  </div>
+
+  <div class="hint">⚠️ <b>数据提示：</b>海外平台须英文关键词(中文搜空)；`oyster omelette` 顶部多为泰国/新加坡/台湾同款，已标「海外同款·需排除」不混入潮汕热度；本页为探索草稿，单品收敛后另出正式榜。</div>
+</div>
+
+<script>
+var D = [{"desc": "Crispy, gooey, and packed with fresh oysters 🦪🔥 A classic Thai oyster omelette done right every bite is rich, savory, and full of flavor 🤤✨ A local favorite that’s always worth the visit 🇹🇭🤍", "zh": "酥脆软糯、满是鲜蚝🍢🔥 经典泰式蚝烙", "url": "https://www.tiktok.com/@paiduayy/video/7670840750837370130", "digg": 127575, "play": 1004384, "comment": 2358, "share": 10476, "author": "paiduayy", "kw": "oyster omelette", "rel": "海外同款·需排除"}, {"desc": "美国肌肉男第一次来潮汕实现丸子自由#麦炫疯#chinatravel #chinesefood #beefball ", "zh": "美国肌肉男第一次来潮汕,实现丸子自由(#中国旅行 #中国美食 #牛肉丸)", "url": "https://www.tiktok.com/@helloberry2026/video/7611511437852167432", "digg": 31220, "play": 563920, "comment": 221, "share": 1588, "author": "helloberry2026", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "ผ่านไปอีกเดือน! เชฟให้รางวัลตัวเองเป็นไข่เจียวหอยนางรมใส่ใบโหระพา แล้วเมนูพิเศษช่วงสิ้นเดือนของทุกคนคืออะไรครับ . Survived another month. Rewarding myself with oyster omelette 🍳 What's your end-of-month treat?", "zh": "又一个月过去!厨师犒劳自己做泰式九层塔蚝蛋, 还有隐藏菜单(泰语·近似)", "url": "https://www.tiktok.com/@iankittichai/video/7634504583158435093", "digg": 28482, "play": 617579, "comment": 124, "share": 2480, "author": "iankittichai", "kw": "oyster omelette", "rel": "待核"}, {"desc": "BEST Oyster Omelette in BKK⭐️ #fyp #Foodie #bangkok #thailand #viral ", "zh": "曼谷最好吃的蚝烙⭐️(#推荐 #美食 #曼谷 #泰国 #爆红)", "url": "https://www.tiktok.com/@bangkokfoodie/video/7304549808788753666", "digg": 21993, "play": 1438181, "comment": 130, "share": 1535, "author": "bangkokfoodie", "kw": "oyster omelette", "rel": "海外同款·需排除"}, {"desc": "Guangdong is NOT just Cantonese food, have you tried these other cuisines from Guangdong province? ", "zh": "广东不只是粤菜!这些来自广东的其他菜系你尝过吗", "url": "https://www.tiktok.com/@blondieinchina/video/7589844549464296711", "digg": 13350, "play": 148495, "comment": 74, "share": 397, "author": "blondieinchina", "kw": "Chaoshan food", "rel": "泛关联"}, {"desc": "Comment your favourite Oyster Omelette stall 🙌🏻 #sgfoodie #EasyRecipe #hawkerfood #oyster #cooking #asianrecipe", "zh": "分享你最喜欢的蚝烙摊🙌🏻(#新加坡美食 #快手菜 #小贩中心)", "url": "https://www.tiktok.com/@themeatmenchannel/video/7086351535537540353", "digg": 9035, "play": 281643, "comment": 97, "share": 1771, "author": "themeatmenchannel", "kw": "oyster omelette", "rel": "海外同款·需排除"}, {"desc": "#1: Xinghua Wuji Beef Hotpot, Shantou, Guangdong  杏花吴记牛肉火锅 汕头市金平区杏花西路16号 #2&#3: Longyan South Road Food Street, Shantou, Guangdong  龙眼南美食街 汕头市金平区龙眼南路 #china#food#streetfood#chinesefood", "zh": "", "url": "https://www.tiktok.com/@shufosho/video/7619608222336322829", "digg": 5466, "play": 93398, "comment": 15, "share": 1302, "author": "shufosho", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "Chaoshan-style seafood congee.  Every meal tastes better when made with love 😺❤️#cookingtiktok #kitchentok #FoodTok #cookingcat #orangecat ", "zh": "", "url": "https://www.tiktok.com/@orange_cat_kitchen_ovo/video/7676558468387573005", "digg": 5310, "play": 79207, "comment": 102, "share": 308, "author": "orange_cat_kitchen_ovo", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "ออส่วนส่งท้ายสิ้นเดือนครับ🔥 Last day of the month with Oyster Omelette🔥 enjoy the weekend! Recipe: Oyster Omelette 50 grams tapioca starch 15 grams rice flour 100 milliliters ice-cold water 100 grams cooked oysters 2 eggs 2 teaspoons fish sauce A pinch of pepper 4 tablespoons vegetable oil for frying 100 grams stir-fried bean sprouts with fish sauce Chopped scallions for garnish Instructions 1. Mix tapioca starch, rice flour, cold water, fish sauce, and pepper. Stir until the starch dissolves and the mixture is smooth. Then add the oysters and set aside. 2. Heat oil in a pan. Add the eggs and scramble them. Once the eggs start to cook, pour in the starch mixture and oysters. Cook over medium to high heat, stirring gently until the starch is cooked through. Turn off the heat and remove from the pan.", "zh": "月底收官蚝烙啦🔥 用蚝烙结束这个月(泰语·近似)", "url": "https://www.tiktok.com/@iankittichai/video/7668665746859347221", "digg": 3419, "play": 78500, "comment": 17, "share": 228, "author": "iankittichai", "kw": "oyster omelette", "rel": "待核"}, {"desc": "Must-Try Chinese Food In Shenyang, Chaoshan Seafood & Beef Hotpot Combo 沈阳必吃中式美食，潮汕海鲜+鲜牛肉火锅双重满足 #FoodRecommendation #SpicyFood #HotpotChina #ChineseFood #美食推荐  ", "zh": "沈阳必试中式美食: 潮汕海鲜+牛肉火锅组合", "url": "https://www.tiktok.com/@bena_tasteofchina/video/7654086350584548638", "digg": 3179, "play": 97752, "comment": 45, "share": 636, "author": "bena_tasteofchina", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "Either you love it or you hate it, but the oyster omelette is a massively cultural symbol in Taiwan (and across Asia). It really is more similar to a pancake than an omelette. When we first opened @886 we served a pretty bad version. It took a few years for us to really nail down the flavor but people just weren’t seeking it out. Plus the cost of oysters are relatively affordable in Taiwan vs NYC, so it was an “adjustment” to see how much we needed to charge for this humble dish. Maybe if people ask nicely we’ll run it back. Thank you @islandcreekoysters for generously sending such delicious MA oysters.", "zh": "你要么爱它要么恨它——但蚝烙是一道极具分量的文化菜", "url": "https://www.tiktok.com/@esze.e/video/7556763334683544863", "digg": 2598, "play": 33238, "comment": 25, "share": 167, "author": "esze.e", "kw": "oyster omelette", "rel": "海外同款·需排除"}, {"desc": "Easy Oyster Omelette Recipe ✨ This is my version of the Taiwanese style oyster omelette and the reason why I love this variety is because of the cooked tapioca/sweet potato starch giving the omelette a chewy, almost mochi like texture. (Makes 1) 1 1/2 tbsp tapioca or sweet potato starch 4 tbsp water  2 large eggs (whisked) 2 tbsp oil Salt and ground white pepper to taste  8-10 oyster meat (frozen ok) Small bunch of chopped veggies, I used Chinese celery, you can use Taiwanese bok choy or beansprouts (up to you) Spring onion greens or coriander to garnish  Mix starch and water together. In a heat pan/wok add oil, on medium high heat pour in the starch batter and fry for 30sec or until it’s starting to crisp, pour over the whisked egg and spread to evenly cook for 1-2 min. Add oysters, veggies and season.  Cook for another minute (Add more oil if need be). Flip the omelette (use 2 spatulas if it’s easier) and cook for another minute. Plate and spoon over the sauce, garnish. Enjoy! Sauce (serves 3): 2 tbsp tomato sauce  1 tbsp rice vinegar  1 tbsp soy paste - or sub with soy sauce or oyster sauce 1 tbsp sugar  Combine the ingredients and microwave it for 30 seconds to dissolve the sugar. Set aside. Share this recipe to someone who would be sooooo into this!!! ✨✨✨ #oysters #oysteromelette #egg #Recipe  #modernchinese #homecooking #chineserecipes #samlow #oysterrecipe ", "zh": "简易蚝烙食谱✨ 我做的是台式风味的版本", "url": "https://www.tiktok.com/@samlowcooks/video/7443306988068408584", "digg": 876, "play": 29751, "comment": 19, "share": 88, "author": "samlowcooks", "kw": "oyster omelette", "rel": "海外同款·需排除"}, {"desc": "Crispy and Tender Oyster Omelette With a hint of home cooking, you can enjoy the delicious flavors of a restaurant-style crispy oyster omelette. My recipe preserves the delectable textures and flavors you love while minimizing the use of oil, providing a healthier twist on a traditional Chaozhou delicacy. #OysterOmelette #ChineseDelicacy #CantoneseCuisine #FlavorfulEats #AuthenticChinese #OysterLover #ChaozhouSpecialty #CrispyAndTender #AsianFoodie", "zh": "又酥又嫩的蚝烙, 带着一点家常味", "url": "https://www.tiktok.com/@yumofchina/video/7265142241897827627", "digg": 556, "play": 61106, "comment": 6, "share": 261, "author": "yumofchina", "kw": "oyster omelette", "rel": "泛关联"}, {"desc": "Cooking tutorial for Chaoshan braised beef #food tutorial", "zh": "潮汕卤牛肉烹饪教程", "url": "https://www.tiktok.com/@qingdaosixi/video/7678254278141693197", "digg": 478, "play": 8738, "comment": 6, "share": 43, "author": "qingdaosixi", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "A 50 yuan bowl of Chaoshan seafood noodles and it absolutely delivers. Big flavor, big value. 50一碗的潮汕海鲜捞面太绝了。 #Chaoshan #seafoodnoodles #foodreview #fyp ", "zh": "一碗50块的潮汕海鲜面,绝对物超所值", "url": "https://www.tiktok.com/@chewfiction/video/7669995030777580820", "digg": 165, "play": 3483, "comment": 1, "share": 10, "author": "chewfiction", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "Episode 3: Finding My Roots — Touchdown in Shantou 🇨🇳 We finally made it. After all the planning, all the anticipation — we landed in Swatow (Shantou), the heartland of Teochew culture, the place where our roots run deep. The language heard in the airplane was oddly familiar.  The moment we stepped off that plane, it hit different. This was the land my ancestors called home. First stop after touchdown? Supper, of course. Because what’s a homecoming without food. We made our way to 吴记富苑(朝阳店), and honestly — this became our benchmark. Our reference point. THIS is how Teochew porridge is meant to be enjoyed, straight from the source. The spread was insane. Fresh seafood pulled straight from the coast, mountains of vegetables, cuts of meat we’d never even seen back home — an entire universe of options laid out in front of us. It wasn’t just porridge, it was Teochew porridge on absolute steroids. 🔥 We walked in with empty stomachs and walked out unable to move. Completely, deliriously full and completely worth it. After that first taste of home, we checked in, rested up, and got ready for the days ahead. This trip was just getting started. Follow along for Part 4 👣 📍 吴记富苑(朝阳店) 广东省汕头市龙湖区朝阳街朝阳庄北区12 邮编: 515047 #FindingMyRoots #Teochew #Swatow #Shantou #chaoshan", "zh": "第3集:寻根之旅 — 抵达汕头🇨🇳", "url": "https://www.tiktok.com/@jasdoeatt/video/7668278945036406023", "digg": 142, "play": 6254, "comment": 26, "share": 80, "author": "jasdoeatt", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "As a Teochew girl, I can’t believe I found authentic Chaoshan food like this in Sydney 🥹🥢 Every dish reminded me of my mum’s cooking and brought back so many memories of home. The highlight was definitely the live mud crab 🦀 — incredibly fresh and packed with flavour. We also tried one of their famous clay pot congee dishes and chose the Spanner Crab Clay Pot Congee, which was rich, comforting and perfect for sharing. Other favourites included the braised duck, crispy fried tofu, fried tofu skin shrimp rolls, braised pork trotter, and tofu with rice. Every dish was simple, comforting and full of authentic Chaoshan flavours ❤️ If you’re looking for a true taste of Chaoshan cuisine in Sydney, this is one to add to your list. #chaoshanfood #teochew #sydneyeats #chinesefood #foodiesydney ", "zh": "作为一个潮州妹,我都不敢相信我在这里找到了正宗的潮汕味", "url": "https://www.tiktok.com/@christylleungg/video/7654068486972378388", "digg": 92, "play": 4628, "comment": 3, "share": 32, "author": "christylleungg", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "5 Must-Eat at Shantou Teochew Trip by Singapore Teochew-Nang 潮州人 (Most cannot be found on googlemap; you need local recommendations or deep deep research) 1. Handmade 粿汁 Kway Chap 📍 Jieyang 传记老式大鼎粿汁（第三分店·进福店） ^100% HANDMADE KWAY for kway chups  2. 蚝烙 Orh Luak 📍 Jieyang Ancient City 古城老牌蚝烙 3. 潮汕牛肉火锅 Chaoshan Beef Hotpot 📍 Shantou 潮德阿水牛肉火锅 ^crazy fresh and good beef; ate so so much and just $20sgd per pax 4. 龙眼南路 Longyan South Road 📍 Shantou Go there and eat EVERYTHING One whole street packed with Chaoshan snacks. 5. 拢好粤味 LONG GOOD 📍 Jieyang Must must visit! Teochew-Cantonese restaurant that serves crazy good stuffs. This place isn't on Google but it's HUGE and super popular locally. The restaurant is literally 4 storeys high. And one thing I realised from this trip: If you grew up Teochew in Singapore, so much of the food here feels so so familiar. ❤️ Stay tuned for PT2🇨🇳 Yep 食话实说 Travels", "zh": "汕头潮州之旅5大必吃, 新加坡潮州人推荐", "url": "https://www.tiktok.com/@keatmentaiya/video/7678900054127660308", "digg": 39, "play": 2241, "comment": 4, "share": 14, "author": "keatmentaiya", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "Rating what I ate in Shantou, China 👍🏻 #shantou #swatow #food #rating #china ", "zh": "给我在汕头吃到的食物打分👍🏻", "url": "https://www.tiktok.com/@omgdidwejust/video/7619693666944240917", "digg": 38, "play": 3071, "comment": 0, "share": 26, "author": "omgdidwejust", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "Chaoshan friends, what is this? It tastes pretty good #fyp #ChineseFood #Food", "zh": "潮汕的朋友们,这是啥? 味道还挺不错", "url": "https://www.tiktok.com/@aigcchina/video/7675297578782706974", "digg": 35, "play": 5693, "comment": 0, "share": 0, "author": "aigcchina", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "Hongyang Guozhi is the iconic local delicacy of Hongyang,with a history of over a century.#chaoshan #Teochew #chinesefood ", "zh": "洪阳粿汁——洪阳的标志性地方美食", "url": "https://www.tiktok.com/@neighbors.afar/video/7677059577749196053", "digg": 31, "play": 560, "comment": 1, "share": 0, "author": "neighbors.afar", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "Shantou Food#food #fyp #delicious #FoodLover ", "zh": "汕头美食#美食 #推荐 #好吃 #美食爱好者", "url": "https://www.tiktok.com/@zhangqingqing3/video/7272003819901472046", "digg": 29, "play": 2284, "comment": 4, "share": 19, "author": "zhangqingqing3", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "A hidden treasure seafood hotpot known only to locals in Shantou! Only locals can guide you to this seafood hotpot, featuring the signature bass eel that is tender, fresh, and surprisingly delicious, and the Niutianyang crab that is incredibly sweet and fresh. The final touch is the stir-fried rice noodles that complete the perfect meal!#fly #cooking #food #mukbang #hotdog", "zh": "只有汕头本地人才知道的海鲜火锅宝藏小店!", "url": "https://www.tiktok.com/@malaola36/video/7678690518015986957", "digg": 23, "play": 769, "comment": 1, "share": 1, "author": "malaola36", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "Found a hidden gem in Tigard! 🇨✨  Chaoshan Braise serves authentic Chinese Teochew-style braised dishes packed with rich flavors and that comforting taste of home. From tender beef brisket and flavorful braised platters to classic rice and noodle dishes, every bite is slow-cooked and full of savory goodness. If you love Chinese comfort food, this spot deserves a place on your list. Have you ever tried Chaoshan cuisine? Let me know in the comments! 👇 #ChaoshanBraise #TeochewFood #ChineseFood #PortlandFoodie #PortlandEats #TigardOregon #OregonFood  #BraisedBeef #ChineseCuisine #pnwfoodies #PortlandOregon #SupportLocal #ExplorePortland #FoodLover #EatLocal #portlandfood #portlandoregon #portlandchinesetimes #波特兰新闻 #波特兰 @chaoshan.braise", "zh": "", "url": "https://www.tiktok.com/@portlandchinesetimes/video/7661889893278223629", "digg": 11, "play": 556, "comment": 0, "share": 1, "author": "portlandchinesetimes", "kw": "Chaoshan food", "rel": "明确潮汕"}, {"desc": "Shantou food trip unlocked! 🍜 Beef fried rice with pickled greens & 1-yuan ferry rides—so worth it. Can’t wait to come back for more! #FoodieTravel #ChinaEats #ShantouDiaries #StreetFood #TravelChina LocalFlavors FoodAdventure ExploreShantou ", "zh": "汕头美食之旅解锁!🍜 牛肉炒饭+酸菜 & 1块钱轮渡", "url": "https://www.tiktok.com/@.travelinglena6/video/7612969739517742358", "digg": 10, "play": 722, "comment": 0, "share": 1, "author": ".travelinglena6", "kw": "Shantou food", "rel": "明确潮汕"}, {"desc": "Live baby crab salas anyone? from Chaoshan #streefood #streetfoodlover #chaoshan #china #Foodie ", "zh": "来自潮汕的鲜活小蟹沙拉, 有人要吗?#街头小吃", "url": "https://www.tiktok.com/@yehnelson/video/7671085400265329941", "digg": 4, "play": 185, "comment": 0, "share": 1, "author": "yehnelson", "kw": "Chaoshan food", "rel": "明确潮汕"}];
+function fmt(n){ if(n==null||n===0) return '0'; if(n>=10000) return (n/10000).toFixed(1)+'万'; return n.toLocaleString(); }
+function esc(s){return String(s==null?'':s).replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function trunc(s,n){ s=String(s==null?'':s); return s.length>n ? s.slice(0,n)+'…' : s; }
+var rows = D.filter(r=>r&&r.digg!=null).sort((a,b)=>b.digg-a.digg);
+document.getElementById('cnt').textContent = rows.length+' 条';
+
+var RELC={1:'c1',2:'c2',3:'c3',4:'c4'};
+var RELN={'明确潮汕':1,'海外同款·需排除':2,'泛关联':3,'待核':4};
+var filter=null;
+
+// 每列最大值（归一用），分排除和非排除两组更合理？这里先整体取 max
+function colmax(key){ return rows.reduce((m,r)=>Math.max(m,r[key]||0),1); }
+var MAX={digg:colmax('digg'), play:colmax('play'), comment:colmax('comment'), share:colmax('share')};
+
+function render(){
+  var show = rows.filter(r=> !filter || RELN[r.rel]===filter);
+  var tb=document.getElementById('topBody'); tb.innerHTML='';
+  show.forEach(function(r,i){
+    var relkey=RELN[r.rel];
+    var max4={digg:Math.max(MAX.digg,1),play:Math.max(MAX.play,1),comment:Math.max(MAX.comment,1),share:Math.max(MAX.share,1)};
+    // 单元格底部细条
+    function cv(key){
+      var w=Math.round(Math.min(100, (r[key]||0)/max4[key]*100));
+      var fill = key==='digg'?'#c4502a':key==='play'?'#5d8fb8':key==='comment'?'#8a96b8':'#4e9b78';
+      return '<td class="r cellbar"><div class="bar"><i style="width:'+w+'%;background:'+fill+'"></i></div>'+fmt(r[key])+'</td>';
+    }
+    var zh=r.zh ? '<div class="zh">'+esc(r.zh)+'</div>' : '';
+    var transBtn=r.zh ? '<button class="trans-btn" data-i="'+i+'">译</button>' : '';
+    var tr=document.createElement('tr');
+    tr.innerHTML=
+      '<td>'+(i+1)+'</td>'+
+      '<td><div class="content"><div class="title-row"><span class="desc">'+esc(trunc(r.desc,52))+'</span>'+transBtn+zh+'</div>'+
+        '<div class="meta2">@'+esc(r.author||'?')+' · 检索词「'+esc(r.kw)+'」'+(r.url?' · <a class="ext" href="'+esc(r.url)+'" target="_blank" rel="noopener">原文↗</a>':'')+'</div></div></td>'+
+      cv('digg')+cv('play')+cv('comment')+cv('share')+
+      '<td><span class="rel '+RELC[relkey]+' toggle" data-rel="'+relkey+'">'+esc(r.rel)+'</span></td>';
+    tb.appendChild(tr);
+  });
+  // 更新 legend 激活态
+  document.querySelectorAll('#legend .lg').forEach(function(el){
+    el.classList.toggle('off', filter!=null && parseInt(el.getAttribute('data-rel'))!==filter);
+  });
+}
+function setFilter(relkey){ filter=(filter===relkey)?null:relkey; render(); }
+render();
+
+// 事件委托
+document.addEventListener('click', function(ev){
+  var b=ev.target.closest('.trans-btn');
+  if(b){ var tr=b.parentNode; tr.classList.toggle('show'); b.textContent=tr.classList.contains('show')?'收起':'译'; return; }
+  var rl=ev.target.closest('.lg.toggle, .rel.toggle, #legend .lg');
+  if(rl && rl.closest('#legend')){ setFilter(parseInt(rl.getAttribute('data-rel'))); return; }
+  if(rl && rl.classList.contains('rel')){ setFilter(parseInt(rl.getAttribute('data-rel'))); }
+});
+
+// 单品信号
+var sigs=['oyster omelette','beef ball','beef hotpot','seafood congee','braised beef','guozhi','seafood noodles','noodle','goose','cold noodle','fried rice','crab'];
+var kwset={};
+rows.forEach(function(r){
+  var d=(r.desc||'').toLowerCase();
+  sigs.forEach(function(s){ if(d.indexOf(s)>=0){ if(!kwset[s]) kwset[s]={n:0,max:0}; kwset[s].n++; if(r.digg>kwset[s].max) kwset[s].max=r.digg; } });
+});
+var sw=document.getElementById('sigw'); var h='';
+Object.keys(kwset).sort(function(a,b){return kwset[b].max-kwset[a].max;}).forEach(function(k){
+  h+='<span class="t"><b>'+k.replace(/\b\w/g,c=>c.toUpperCase())+'</b> ×'+kwset[k].n+' · 顶赞❤'+fmt(kwset[k].max)+'</span>';
+});
+sw.innerHTML=h||'<span style="color:#8a8275">（暂无，继续采集）</span>';
+</script>
+</body>
+</html>
